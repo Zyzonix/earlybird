@@ -18,22 +18,23 @@ from scripts.logHandler import logging
 CLIENTSPATH = "/etc/earlybird/clients.ini"
 CONFIGPATH = "/etc/earlybird/config.ini"
 
-# variables to import
-VERSION = ""
-SERVERIP = ""
-PUBLICSERVERNAME = ""
-REQUIREDAPTPACKAGES = []
-WAKEUPINTERVAL = ""
-RETRYCOUNT = ""
+class config():
+    # variables to import
+    VERSION = ""
+    SERVERIP = ""
+    PUBLICSERVERNAME = ""
+    REQUIREDAPTPACKAGES = []
+    WAKEUPINTERVAL = ""
+    RETRYCOUNT = ""
 
-MAILENABLED = False
-MAILAUTH = ""
-MAILSERVER = ""
-MAILSERVERPORT = ""
-MAILUSER = ""
-MAILPASSWORD = ""
-EMAILRECEIVER = ""
-EMAILSENDER = ""
+    MAILENABLED = False
+    MAILAUTH = ""
+    MAILSERVER = ""
+    MAILSERVERPORT = ""
+    MAILUSER = ""
+    MAILPASSWORD = ""
+    EMAILRECEIVER = ""
+    EMAILSENDER = ""
 
 
 def clientImportData(serversImpHandler, client):
@@ -173,18 +174,18 @@ def getConfigFomFile():
     try:
         serversImpHandler.read(CONFIGPATH)
         logging.write("Found config.ini file. (" + CONFIGPATH + ")")
-        VERSION = serversImpHandler["EARLYBIRD"]["VERSION"]
-        SERVERIP = serversImpHandler["EARLYBIRD"]["SERVERIP"]
-        PUBLICSERVERNAME = serversImpHandler["EARLYBIRD"]["PUBLICSERVERNAME"]
-        REQUIREDAPTPACKAGES = list(serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"])
-        WAKEUPINTERVAL = int(serversImpHandler["EARLYBIRD"]["WAKEUPINTERVAL"])
-        RETRYCOUNT = int(serversImpHandler["EARLYBIRD"]["RETRYCOUNT"])
-        MAILSERVER = serversImpHandler["MAIL"]["MAILENABLED"]
-        MAILSERVERPORT = serversImpHandler["MAIL"]["MAILAUTH"]
-        MAILUSER = serversImpHandler["MAIL"]["MAILUSER"]
-        MAILPASSWORD = serversImpHandler["MAIL"]["MAILPASSWORD"]
-        EMAILRECEIVER = serversImpHandler["MAIL"]["EMAILRECEIVER"]
-        EMAILSENDER = "earlybird Server <" + serversImpHandler["MAIL"]["MAILUSER"] + ">"
+        config.VERSION = serversImpHandler["EARLYBIRD"]["VERSION"]
+        config.SERVERIP = serversImpHandler["EARLYBIRD"]["SERVERIP"]
+        config.PUBLICSERVERNAME = serversImpHandler["EARLYBIRD"]["PUBLICSERVERNAME"]
+        config.REQUIREDAPTPACKAGES = list(serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"])
+        config.WAKEUPINTERVAL = int(serversImpHandler["EARLYBIRD"]["WAKEUPINTERVAL"])
+        config.RETRYCOUNT = int(serversImpHandler["EARLYBIRD"]["RETRYCOUNT"])
+        config.MAILSERVER = serversImpHandler["MAIL"]["MAILENABLED"]
+        config.MAILSERVERPORT = serversImpHandler["MAIL"]["MAILAUTH"]
+        config.MAILUSER = serversImpHandler["MAIL"]["MAILUSER"]
+        config.MAILPASSWORD = serversImpHandler["MAIL"]["MAILPASSWORD"]
+        config.EMAILRECEIVER = serversImpHandler["MAIL"]["EMAILRECEIVER"]
+        config.EMAILSENDER = "earlybird Server <" + serversImpHandler["MAIL"]["MAILUSER"] + ">"
 
     except:
         logging.writeError("Cannot load config file!")

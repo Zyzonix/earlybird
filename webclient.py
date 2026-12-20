@@ -23,7 +23,7 @@ import subprocess
 from scripts import hostinformationHandler, configHandler, pagebuilder
 from scripts.logHandler import logging
 
-hostinformationHandler.publicHostname = configHandler.PUBLICSERVERNAME
+hostinformationHandler.publicHostname = configHandler.config.PUBLICSERVERNAME
 
 app=FastAPI()
 
@@ -46,7 +46,7 @@ class checkPackages():
 
     def packagesInstalled():
         allPackagesInstalled = True
-        for package in configHandler.REQUIREDAPTPACKAGES:
+        for package in configHandler.config.REQUIREDAPTPACKAGES:
             resultPackageCheckEncoded = subprocess.run("/usr/bin/dpkg -s " + package, capture_output=True, shell=True) 
             resultPackageCheck = resultPackageCheckEncoded.stdout.decode()[:-1]
             resultPackageCheckErr = resultPackageCheckEncoded.stderr.decode()[:-1]
@@ -81,20 +81,20 @@ class server():
     # favicon page
     @app.get('/favicon.ico')
     async def favicon():
-        return FileResponse(configHandler.BASEDIR + "favicon.ico") #full path here to make icon work 
+        return FileResponse(configHandler.config.BASEDIR + "favicon.ico") #full path here to make icon work 
     
 
     # initialize server
     def __init__(self):
-        logging.write("Running earlybird version: " + configHandler.VERSION)
+        logging.write("Running earlybird version: " + configHandler.config.VERSION)
         logging.write("Initializing webserver on " + hostinformationHandler.getFullHostname())
 
         # check if required packages are installed:
         if not checkPackages.packagesInstalled():
-            logging.writeError("Not all required packages " + str(configHandler.REQUIREDAPTPACKAGES) + " are installed, exiting.")
+            logging.writeError("Not all required packages " + str(configHandler.configREQUIREDAPTPACKAGES) + " are installed, exiting.")
             return
 
-        uvicorn.run(app, port=80, host=configHandler.SERVERIP)
+        uvicorn.run(app, port=80, host=configHandler.config.SERVERIP)
 
 
 # init server class
