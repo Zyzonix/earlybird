@@ -306,40 +306,44 @@ class wakeup():
         logging.write("Starting earlybird wakeup")
         logging.write("Running on " + hostinformationHandler.getFullHostname())
         logging.write("Getting config and clients...")
-        configHandler.getConfigFomFile()
+        importSuccessful = configHandler.getConfigFomFile()
 
+        if importSuccessful:
 
-        # retrieve registered servers
-        clients = configHandler.getClientsFomConfig(False)
-        if not clients: 
-            logging.writeError("No clients found - check config.")
-            return
+            # retrieve registered servers
+            clients = configHandler.getClientsFomConfig(False)
+            if not clients: 
+                logging.writeError("No clients found - check config.")
+                return
 
-        if len(sys.argv) == 3:
+            if len(sys.argv) == 3:
 
-            # all equals no third argument
-            if sys.argv[2] == "all":
-                logging.write("Trying to wakeup all servers")
+                # all equals no third argument
+                if sys.argv[2] == "all":
+                    logging.write("Trying to wakeup all servers")
+                    
+                    # wakeup all clients (ignore autowakeup!)
+                    handleWakeup.runner(clients, True)
+
+                # only list all hosts configured in config
+                elif sys.argv[2] == "list":
+                    utils.printClientInformation(clients)
                 
-                # wakeup all clients (ignore autowakeup!)
-                handleWakeup.runner(clients, True)
-
-            # only list all hosts configured in config
-            elif sys.argv[2] == "list":
-                utils.printClientInformation(clients)
-            
-            # wakeup one specific server
-            else:
-                if not sys.argv[2].upper() in clients.keys(): 
-                    logging.writeError("Server is not registered in config file (servers.ini)")
+                # wakeup one specific server
                 else:
-                    clientData = clients[sys.argv[2].upper()]
-                    handleWakeup.wakeupClient(sys.argv[2].upper(), clientData)
-        
-        # wakeup all hosts as usual (autowakeup sensitive)
+                    if not sys.argv[2].upper() in clients.keys(): 
+                        logging.writeError("Server is not registered in config file (servers.ini)")
+                    else:
+                        clientData = clients[sys.argv[2].upper()]
+                        handleWakeup.wakeupClient(sys.argv[2].upper(), clientData)
+            
+            # wakeup all hosts as usual (autowakeup sensitive)
+            else:
+                logging.write("Starting controlled wakeup")
+                handleWakeup.runner(clients, False)
+
         else:
-            logging.write("Starting controlled wakeup")
-            handleWakeup.runner(clients, False)
+            logging.writeError("Failed to import config from /etc/earlybird/config.ini")
 
 if __name__ == "__main__":
     wakeup() 

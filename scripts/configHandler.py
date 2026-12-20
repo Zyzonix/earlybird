@@ -190,3 +190,5 @@ def getConfigFomFile():
         logging.writeError("Cannot load config file!")
         logging.writeExecError(traceback.format_exc())
         return False
+
+    return True
