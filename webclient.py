@@ -81,7 +81,7 @@ class server():
     # favicon page
     @app.get('/favicon.ico')
     async def favicon():
-        return FileResponse(configHandler.config.BASEDIR + "favicon.ico") #full path here to make icon work 
+        return FileResponse(configHandler.BASEDIR + "favicon.ico") #full path here to make icon work 
     
 
     # initialize server
