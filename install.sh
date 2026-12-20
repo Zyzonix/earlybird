@@ -89,7 +89,7 @@ echo "Done."
 
 echo ""
 echo "Removing installation script..."
-rm -v ./install.sh
+rm -v "$0"
 echo "Done."
 
 echo ""
