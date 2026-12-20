@@ -36,7 +36,7 @@ class mailHandler():
         mailText += "Current time: " + str(datetime.now().strftime("%Y-%m-%d %H:%M:%S")) + "\n\n"
         mailText += "Configuration: \n" 
         mailText += "Base directory: " + BASEDIR + "\n" 
-        mailText += "Client configuration file: " + SERVERSPATH + "\n"
+        mailText += "Client configuration file: " + CLIENTSPATH + "\n"
         mailText += "earlybird-Server: " + SERVERIP + "\n" 
         mailText += "Systemservices Webserver: earlybird-webclient\n" 
         mailText += "Systemservices Wakeup: earlybird-wakeup\n" 

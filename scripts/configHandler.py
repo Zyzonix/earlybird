@@ -14,7 +14,7 @@ import traceback
 
 # import custom scripts
 from scripts.logHandler import logging
-from config import SERVERSPATH
+from config import CLIENTSPATH
 
 
 def clientImportData(serversImpHandler, client):
@@ -104,8 +104,8 @@ def getClientsFomConfig(lookupClient):
 
     if not lookupClient == False:
         try:
-            serversImpHandler.read(SERVERSPATH)
-            logging.write("Found clients.ini file. (" + SERVERSPATH + ") Clients in file: " + str(serversImpHandler.sections()))
+            serversImpHandler.read(CLIENTSPATH)
+            logging.write("Found clients.ini file. (" + CLIENTSPATH + ") Clients in file: " + str(serversImpHandler.sections()))
             logging.write("Looking up: " + lookupClient)
 
             if lookupClient in serversImpHandler.sections():
@@ -127,8 +127,8 @@ def getClientsFomConfig(lookupClient):
 
     else:
         try:
-            serversImpHandler.read(SERVERSPATH)
-            logging.write("Found clients.ini file. (" + SERVERSPATH + ") Clients in file: " + str(serversImpHandler.sections()))
+            serversImpHandler.read(CLIENTSPATH)
+            logging.write("Found clients.ini file. (" + CLIENTSPATH + ") Clients in file: " + str(serversImpHandler.sections()))
             for client in serversImpHandler.sections():
                 clientData = clientImportData(serversImpHandler, client)
                 if clientData:

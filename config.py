@@ -21,7 +21,7 @@ VERSION="1.3"
 # PATHS must end with '/'!
 BASEDIR= "/opt/earlybird/"
 CONFIGDIR = "/etc/earlybird/"
-SERVERSPATH = CONFIGDIR + "clients.ini"
+CLIENTSPATH = CONFIGDIR + "clients.ini"
 
 # ip to bind server on
 SERVERIP="<IPv4>"

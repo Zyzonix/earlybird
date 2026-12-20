@@ -118,10 +118,10 @@ def startpage(request):
         logging.write("Retrieved table successfully")
     
     else:
-        footer += "<p>Cannot read servers from config file, edit under:  " + SERVERSPATH + "</p>"
-        logging.writeError("Cannot read servers from config file, edit under: " + SERVERSPATH)
+        footer += "<p>Cannot read servers from config file, edit under:  " + CLIENTSPATH + "</p>"
+        logging.writeError("Cannot read servers from config file, edit under: " + CLIENTSPATH)
 
-    footer += "<p>For changing autowakeup or adding additional servers edit '" + SERVERSPATH + "' manually.</p>"
+    footer += "<p>For changing autowakeup or adding additional servers edit '" + CLIENTSPATH + "' manually.</p>"
     footer += "<hr><p>earlybird v" + VERSION +" from: <a href='https://github.com/Zyzonix/earlybird'>github.com/Zyzonix/earlybird</a></p></body></html>"
     
     # add footer and body (body might be empty)
@@ -168,7 +168,7 @@ def wol(clientName, request):
             resp += "<p>Failed to wake up " + clientName + "</p>"
             resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p>"
     else:
-        resp += "<p>Was not able to read config file under " + SERVERSPATH + " - Client not found: " + clientName + "</p>"
+        resp += "<p>Was not able to read config file under " + CLIENTSPATH + " - Client not found: " + clientName + "</p>"
         resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p></body></html>"
 
     return resp
@@ -259,6 +259,6 @@ def ipmi(clientName, request):
             resp += "<p>Client is not configured for IPMI.</p>"
             resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p>"
     else:
-        resp += "<p>Was not able to read config file under " + SERVERSPATH + "</p>"
+        resp += "<p>Was not able to read config file under " + CLIENTSPATH + "</p>"
         resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p></body></html>"
     return resp  
