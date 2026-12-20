@@ -57,6 +57,8 @@ class checkPackages():
 
 # web register points
 class server():
+    configHandler.getConfigFomFile()
+
 
     # general WOL info
     @app.get("/", response_class=HTMLResponse)

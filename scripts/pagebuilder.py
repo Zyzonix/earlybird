@@ -119,7 +119,7 @@ def startpage(request):
         logging.writeError("Cannot read servers from config file, edit under: " + configHandler.CLIENTSPATH)
 
     footer += "<p>For changing autowakeup or adding additional servers edit '" + configHandler.CLIENTSPATH + "' manually.</p>"
-    footer += "<hr><p>earlybird v" + configHandler.VERSION +" from: <a href='https://github.com/Zyzonix/earlybird'>github.com/Zyzonix/earlybird</a></p></body></html>"
+    footer += "<hr><p>earlybird v" + configHandler.VERSION + " from: <a href='https://github.com/Zyzonix/earlybird'>github.com/Zyzonix/earlybird</a></p></body></html>"
     
     # add footer and body (body might be empty)
     answer += body + footer

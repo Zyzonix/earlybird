@@ -305,6 +305,9 @@ class wakeup():
 
         logging.write("Starting earlybird wakeup")
         logging.write("Running on " + hostinformationHandler.getFullHostname())
+        logging.write("Getting config and clients...")
+        configHandler.getConfigFomFile()
+
 
         # retrieve registered servers
         clients = configHandler.getClientsFomConfig(False)
