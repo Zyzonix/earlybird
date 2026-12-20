@@ -177,7 +177,7 @@ def getConfigFomFile():
         config.VERSION = serversImpHandler["EARLYBIRD"]["VERSION"]
         config.SERVERIP = serversImpHandler["EARLYBIRD"]["SERVERIP"]
         config.PUBLICSERVERNAME = serversImpHandler["EARLYBIRD"]["PUBLICSERVERNAME"]
-        config.REQUIREDAPTPACKAGES = list(serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"])
+        config.REQUIREDAPTPACKAGES = [serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"]]
         config.WAKEUPINTERVAL = int(serversImpHandler["EARLYBIRD"]["WAKEUPINTERVAL"])
         config.RETRYCOUNT = int(serversImpHandler["EARLYBIRD"]["RETRYCOUNT"])
         config.MAILSERVER = serversImpHandler["MAIL"]["MAILENABLED"]

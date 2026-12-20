@@ -91,7 +91,7 @@ class server():
 
         # check if required packages are installed:
         if not checkPackages.packagesInstalled():
-            logging.writeError("Not all required packages " + str(configHandler.configREQUIREDAPTPACKAGES) + " are installed, exiting.")
+            logging.writeError("Not all required packages " + str(configHandler.config.REQUIREDAPTPACKAGES) + " are installed, exiting.")
             return
 
         uvicorn.run(app, port=80, host=configHandler.config.SERVERIP)
