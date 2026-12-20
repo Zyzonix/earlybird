@@ -59,6 +59,7 @@ echo "Done."
 echo ""
 echo "Copying config template to /etc/earlybird if not exists"
 cp -vu $BASEDIR/earlybird/clients.ini $CONFIGDIR
+cp -vn $BASEDIR/earlybird/config.py $CONFIGDIR
 echo "Done."
 
 echo ""
