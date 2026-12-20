@@ -181,12 +181,14 @@ def getConfigFomFile():
         config.REQUIREDAPTPACKAGES = [serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"]]
         config.WAKEUPINTERVAL = int(serversImpHandler["EARLYBIRD"]["WAKEUPINTERVAL"])
         config.RETRYCOUNT = int(serversImpHandler["EARLYBIRD"]["RETRYCOUNT"])
-        config.MAILSERVER = serversImpHandler["MAIL"]["MAILENABLED"]
-        config.MAILSERVERPORT = serversImpHandler["MAIL"]["MAILAUTH"]
+        config.MAILENABLED = bool(serversImpHandler["MAIL"]["MAILENABLED"])
+        config.MAILAUTH = bool(serversImpHandler["MAIL"]["MAILAUTH"])
+        config.MAILSERVER = serversImpHandler["MAIL"]["MAILSERVER"]
+        config.MAILSERVERPORT = serversImpHandler["MAIL"]["MAILSERVERPORT"]
         config.MAILUSER = serversImpHandler["MAIL"]["MAILUSER"]
         config.MAILPASSWORD = serversImpHandler["MAIL"]["MAILPASSWORD"]
         config.EMAILRECEIVER = serversImpHandler["MAIL"]["EMAILRECEIVER"]
-        config.EMAILSENDER = "earlybird Server <" + serversImpHandler["MAIL"]["MAILUSER"] + ">"
+        config.EMAILSENDER = "earlybird Server <" + config.MAILUSER + ">"
 
     except:
         logging.writeError("Cannot load config file!")
