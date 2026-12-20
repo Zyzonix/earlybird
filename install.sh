@@ -2,14 +2,14 @@
 # written by ZyzonixDev
 # published by ZyzonixDevelopments
 #
-# Copyright (c) 2024 ZyzonixDevelopments
+# Copyright (c) 2023 ZyzonixDevelopments
 #
 # date created  | 16-02-2024 11:05:18
 # 
 # file          | install.sh
 # project       | earlybird
-# file version  | 1.0
 #
+
 BASEDIR=/opt
 SYSTEMSERVICEPATH=/etc/systemd/system/
 LOGDIR=/var/log/earlybird
@@ -57,12 +57,6 @@ echo "Creating config directory in /etc"
 echo "Done."
 
 echo ""
-echo "Copying config template to /etc/earlybird if not exists"
-cp -vu $BASEDIR/earlybird/clients.ini $CONFIGDIR
-cp -vn $BASEDIR/earlybird/config.py $CONFIGDIR
-echo "Done."
-
-echo ""
 echo "Installing systemservices..."
 /usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-webclient.service $SYSTEMSERVICEPATH
 /usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-wakeup.service $SYSTEMSERVICEPATH
@@ -75,19 +69,32 @@ echo "Enabling services..."
 echo "Done."
 
 echo ""
-printf "%s " "Enter IP Address to bind webclient on (can be changed later in config.py):"
+echo "Copying config template to /etc/earlybird if not exists"
+cp -vn $BASEDIR/earlybird/clients.ini $CONFIGDIR
+cp -vn $BASEDIR/earlybird/config.py $CONFIGDIR
+echo "Check config.py for new changes, file hasn't been overwritten."
+echo "Done."
+
+echo ""
+printf "%s " "Enter IP Address to bind webclient on (can be changed later in /etc/earlybird/config.py):"
 read IP
-sed -i "s+SERVERIP.*+SERVERIP=$IP+g" /opt/earlybird/config.py
+sed -i "s+SERVERIP.*+SERVERIP=$IP+g" $CONFIGDIR/earlybird/config.py
 echo "Done."
 
 echo ""
 printf "%s " "Enter public domain if different from local e.g. for use behind proxy (can be left empty and/or changed later in config.py):"
 read PUBLICSERVERNAME
-sed -i "s+PUBLICSERVERNAME.*+PUBLICSERVERNAME=$PUBLICSERVERNAME+g" /opt/earlybird/config.py
+sed -i "s+PUBLICSERVERNAME.*+PUBLICSERVERNAME=$PUBLICSERVERNAME+g" $CONFIGDIR/earlybird/config.py
+echo "Done."
+
+echo ""
+echo "Removing installation script..."
+rm -v install.sh
 echo "Done."
 
 echo ""
 echo "Installation complete."
-echo "Configure your hosts in" $BASEDIR/earlybird/clients.ini
+echo "For later upgrading, simply pull the repo and rerun install.sh"
+echo "Configure your hosts in" $CONFIGDIR/earlybird/clients.ini
 
 

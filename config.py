@@ -2,13 +2,12 @@
 # written by ZyzonixDev
 # published by ZyzonixDevelopments
 #
-# Copyright (c) 2024 ZyzonixDevelopments
+# Copyright (c) 2026 ZyzonixDevelopments
 #
 # date created  | 19-02-2024 12:08:26
 # 
 # file          | config.py
 # project       | earlybird
-# file version  | 1.0.0
 #
 
 #-----------------------------
@@ -16,12 +15,12 @@
 #-----------------------------
 
 # software version
-VERSION="1.2"
+VERSION="1.3"
 
 # base directory
 # PATHS must end with '/'!
-BASEDIR = "/opt/earlybird/"
-SERVERSPATH = BASEDIR + "clients.ini"
+CONFIGDIR = "/etc/earlybird/"
+SERVERSPATH = CONFIGDIR + "clients.ini"
 
 # ip to bind server on
 SERVERIP="<IPv4>"
