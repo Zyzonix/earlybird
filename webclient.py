@@ -20,12 +20,10 @@ from starlette.responses import FileResponse
 import subprocess
 
 # import custom scripts
-from scripts import hostinformationHandler
-from scripts import pagebuilder
+from scripts import hostinformationHandler, configHandler, pagebuilder
 from scripts.logHandler import logging
-from config import *
 
-hostinformationHandler.publicHostname = PUBLICSERVERNAME
+hostinformationHandler.publicHostname = configHandler.PUBLICSERVERNAME
 
 app=FastAPI()
 
@@ -48,7 +46,7 @@ class checkPackages():
 
     def packagesInstalled():
         allPackagesInstalled = True
-        for package in REQUIREDAPTPACKAGES:
+        for package in configHandler.REQUIREDAPTPACKAGES:
             resultPackageCheckEncoded = subprocess.run("/usr/bin/dpkg -s " + package, capture_output=True, shell=True) 
             resultPackageCheck = resultPackageCheckEncoded.stdout.decode()[:-1]
             resultPackageCheckErr = resultPackageCheckEncoded.stderr.decode()[:-1]
@@ -81,20 +79,20 @@ class server():
     # favicon page
     @app.get('/favicon.ico')
     async def favicon():
-        return FileResponse(BASEDIR + "favicon.ico") #full path here to make icon work 
+        return FileResponse(configHandler.BASEDIR + "favicon.ico") #full path here to make icon work 
     
 
     # initialize server
     def __init__(self):
-        logging.write("Running earlybird version: " + VERSION)
+        logging.write("Running earlybird version: " + configHandler.VERSION)
         logging.write("Initializing webserver on " + hostinformationHandler.getFullHostname())
 
         # check if required packages are installed:
         if not checkPackages.packagesInstalled():
-            logging.writeError("Not all required packages " + str(REQUIREDAPTPACKAGES) + " are installed, exiting.")
+            logging.writeError("Not all required packages " + str(configHandler.REQUIREDAPTPACKAGES) + " are installed, exiting.")
             return
 
-        uvicorn.run(app, port=80, host=SERVERIP)
+        uvicorn.run(app, port=80, host=configHandler.SERVERIP)
 
 
 # init server class

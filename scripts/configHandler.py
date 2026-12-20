@@ -14,7 +14,26 @@ import traceback
 
 # import custom scripts
 from scripts.logHandler import logging
-from config import CLIENTSPATH
+
+CLIENTSPATH = "/etc/earlybird/client.ini"
+CONFIGPATH = "/etc/earlybird/config.ini"
+
+# variables to import
+VERSION = ""
+SERVERIP = ""
+PUBLICSERVERNAME = ""
+REQUIREDAPTPACKAGES = []
+WAKEUPINTERVAL = ""
+RETRYCOUNT = ""
+
+MAILENABLED = False
+MAILAUTH = ""
+MAILSERVER = ""
+MAILSERVERPORT = ""
+MAILUSER = ""
+MAILPASSWORD = ""
+EMAILRECEIVER = ""
+EMAILSENDER = ""
 
 
 def clientImportData(serversImpHandler, client):
@@ -142,3 +161,32 @@ def getClientsFomConfig(lookupClient):
         logging.write("Got hosts: " + str(clients))
         if not clients: logging.writeError("No hosts configured - config file empty")
         return clients
+
+
+# get config from config file
+def getConfigFomFile():
+
+    clients = {}
+    # create config importer
+    serversImpHandler = ConfigParser(comment_prefixes='/', allow_no_value=True)
+
+    try:
+        serversImpHandler.read(CONFIGPATH)
+        logging.write("Found config.ini file. (" + CONFIGPATH + ")")
+        VERSION = serversImpHandler["EARLYBIRD"]["VERSION"]
+        SERVERIP = serversImpHandler["EARLYBIRD"]["SERVERIP"]
+        PUBLICSERVERNAME = serversImpHandler["EARLYBIRD"]["PUBLICSERVERNAME"]
+        REQUIREDAPTPACKAGES = list(serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"])
+        WAKEUPINTERVAL = int(serversImpHandler["EARLYBIRD"]["WAKEUPINTERVAL"])
+        RETRYCOUNT = int(serversImpHandler["EARLYBIRD"]["RETRYCOUNT"])
+        MAILSERVER = serversImpHandler["MAIL"]["MAILENABLED"]
+        MAILSERVERPORT = serversImpHandler["MAIL"]["MAILAUTH"]
+        MAILUSER = serversImpHandler["MAIL"]["MAILUSER"]
+        MAILPASSWORD = serversImpHandler["MAIL"]["MAILPASSWORD"]
+        EMAILRECEIVER = serversImpHandler["MAIL"]["EMAILRECEIVER"]
+        EMAILSENDER = serversImpHandler["MAIL"]["EMAILSENDER"]
+
+    except:
+        logging.writeError("Cannot load config file!")
+        logging.writeExecError(traceback.format_exc())
+        return False

@@ -14,8 +14,7 @@ import traceback
 from datetime import datetime
 
 # import custom scripts
-from scripts import hostinformationHandler
-from config import *
+from scripts import hostinformationHandler, configHandler
 from scripts.logHandler import logging
 
 class mailHandler():
@@ -35,9 +34,9 @@ class mailHandler():
         mailText += "Wakeup protocol:\n"
         mailText += "Current time: " + str(datetime.now().strftime("%Y-%m-%d %H:%M:%S")) + "\n\n"
         mailText += "Configuration: \n" 
-        mailText += "Base directory: " + BASEDIR + "\n" 
-        mailText += "Client configuration file: " + CLIENTSPATH + "\n"
-        mailText += "earlybird-Server: " + SERVERIP + "\n" 
+        mailText += "Base directory: " + configHandler.BASEDIR + "\n" 
+        mailText += "Client configuration file: " + configHandler.CLIENTSPATH + "\n"
+        mailText += "earlybird-Server: " + configHandler.SERVERIP + "\n" 
         mailText += "Systemservices Webserver: earlybird-webclient\n" 
         mailText += "Systemservices Wakeup: earlybird-wakeup\n" 
         mailText += "\n-----------------------\n"
@@ -98,7 +97,7 @@ class mailHandler():
         mailText += "-----------------------\n"
         mailText += "All configured hosts can also be waked up manually in the webinterface of: http://" + hostinformationHandler.getFullHostname() + "/"
         mailText += "\n"
-        mailText += "earlybird Version: " + VERSION + "\n"
+        mailText += "earlybird Version: " + configHandler.VERSION + "\n"
         mailText += "Source code: https://github.com/Zyzonix/earlybird/"
         return mailText
 
@@ -112,7 +111,7 @@ class mailHandler():
                 failedIPMIList,
                 allClientData):
         
-        if AUTH and EMAILRECEIVER and EMAILSENDER and MAILUSER and MAILSERVER and MAILPASSWORD and MAILSERVERPORT:
+        if configHandler.AUTH and configHandler.EMAILRECEIVER and configHandler.EMAILSENDER and configHandler.MAILUSER and configHandler.MAILSERVER and configHandler.MAILPASSWORD and configHandler.MAILSERVERPORT:
             # only import if enabled
             import smtplib
             from email.mime.multipart import MIMEMultipart
@@ -121,23 +120,23 @@ class mailHandler():
 
             logging.write("Building mail...")
 
-            if AUTH:
-                smtp = smtplib.SMTP(MAILSERVER)
-                smtp.connect(MAILSERVER, MAILSERVERPORT)
+            if configHandler.AUTH:
+                smtp = smtplib.SMTP(configHandler.MAILSERVER)
+                smtp.connect(configHandler.MAILSERVER, configHandler.MAILSERVERPORT)
                 smtp.ehlo()
                 smtp.starttls()
                 smtp.ehlo()
-                smtp.login(MAILUSER, MAILPASSWORD)
+                smtp.login(configHandler.MAILUSER, configHandler.MAILPASSWORD)
                 
             else:
                 smtp = smtplib.SMTP()
-                smtp.connect(MAILSERVER, MAILSERVERPORT)
+                smtp.connect(configHandler.MAILSERVER, configHandler.MAILSERVERPORT)
             
             subject = "earlybird - Wakeup Results"
             msgRoot = MIMEMultipart("alternative")
             msgRoot['Subject'] = Header(subject, "utf-8")
-            msgRoot['From'] = EMAILSENDER
-            msgRoot['To'] = EMAILRECEIVER
+            msgRoot['From'] = configHandler.EMAILSENDER
+            msgRoot['To'] = configHandler.EMAILRECEIVER
             mailContent = mailHandler.buildMail(wolClientsToWakeup, 
                                                 ipmiClientsToWakeup,
                                                 awakeWoLList, 
@@ -151,10 +150,10 @@ class mailHandler():
             msgRoot.attach(mailText)
 
             try:
-                smtp.sendmail(MAILUSER, EMAILRECEIVER, msgRoot.as_string())
-                logging.write("Sent mail successfully to " + EMAILRECEIVER)
+                smtp.sendmail(configHandler.MAILUSER, configHandler.EMAILRECEIVER, msgRoot.as_string())
+                logging.write("Sent mail successfully to " + configHandler.EMAILRECEIVER)
             except:
-                logging.writeError("Failed to send mail to " + EMAILRECEIVER + " | Check your settings!")
+                logging.writeError("Failed to send mail to " + configHandler.EMAILRECEIVER + " | Check your settings!")
                 logging.writeExecError(traceback.format_exc())
             
         else:

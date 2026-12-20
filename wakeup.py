@@ -22,7 +22,6 @@ from scripts import configHandler
 from scripts import commands
 from scripts import mail
 from scripts.logHandler import logging
-from config import *
 
 
 # time for logging / console out
@@ -185,7 +184,7 @@ class handleWakeup():
                     elif clients[client]["type"] == "ipmi": statusIPMIUnknownList.append(client)
 
         # save servers list from beginning for mail
-        if MAILENABLED: 
+        if configHandler.MAILENABLED: 
             wolClientsToWakeup = []
             ipmiClientsToWakeup = []
             for client in statusWoLUnknownList: wolClientsToWakeup.append(client)
@@ -193,7 +192,7 @@ class handleWakeup():
 
 
         # get config setting into var
-        RETRIESLEFT = RETRYCOUNT
+        RETRIESLEFT = configHandler.ETRYCOUNT
 
         while RETRIESLEFT > 0:
             logging.write("Wakeup intervals left: " + str(RETRIESLEFT - 1))
@@ -265,9 +264,9 @@ class handleWakeup():
             # break if last run
             if RETRIESLEFT == 1: 
                 for client in statusWoLUnknownList:
-                    failedWoLList[client] = "Failed to wakeup after " + str(RETRYCOUNT) + " retries"
+                    failedWoLList[client] = "Failed to wakeup after " + str(configHandler.RETRYCOUNT) + " retries"
                     statusWoLUnknownList.remove(client)
-                    logging.writeError("[WoL] Failed to wakeup " + client + " after " + str(RETRYCOUNT) + " intervals.")
+                    logging.writeError("[WoL] Failed to wakeup " + client + " after " + str(configHandler.RETRYCOUNT) + " intervals.")
                 if not (statusWoLUnknownList and statusIPMIUnknownList or awakeWoLList or awakeIPMIList or failedWoLList or failedIPMIList):
                     logging.writeError("Not all lists are empty:")
                     logging.writeError("statusWoLUnknownList: " + str(statusWoLUnknownList))
@@ -284,12 +283,12 @@ class handleWakeup():
                 RETRIESLEFT = 1
                 break
 
-            logging.write("Going to sleep for " + str(WAKEUPINTERVAL) + "s")
-            time.sleep(WAKEUPINTERVAL)
+            logging.write("Going to sleep for " + str(configHandler.WAKEUPINTERVAL) + "s")
+            time.sleep(configHandler.WAKEUPINTERVAL)
             RETRIESLEFT -= 1
 
         # start to build final mail, if enabled
-        if MAILENABLED: mail.mailHandler.sendMail(
+        if configHandler.MAILENABLED: mail.mailHandler.sendMail(
             wolClientsToWakeup, 
             ipmiClientsToWakeup,
             awakeWoLList, 

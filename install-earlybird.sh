@@ -62,22 +62,21 @@ echo "Installing systemservices..."
 /usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-wakeup.service $SYSTEMSERVICEPATH
 
 echo ""
-echo "Copying config template to /etc/earlybird if not exists"
+echo "Copying config templates to /etc/earlybird if not exists"
 cp -vn $BASEDIR/earlybird/clients.ini $CONFIGDIR
-cp -vn $BASEDIR/earlybird/config.py $CONFIGDIR
-echo "Check config.py for new changes, file hasn't been overwritten."
+cp -vn $BASEDIR/earlybird/config.ini $CONFIGDIR
 echo "Done."
 
 echo ""
-printf "%s " "Enter IP Address to bind webclient on (can be changed later in /etc/earlybird/config.py):"
+printf "%s " "Enter IP Address to bind webclient on (can be changed later in /etc/earlybird/config.ini):"
 read IP
-sed -i "s/^SERVERIP=.*/SERVERIP=\"$IP\"/" $CONFIGDIR/config.py
+sed -i "s/^SERVERIP=.*/SERVERIP = \"$IP\"/" $CONFIGDIR/config.ini
 echo "Done."
 
 echo ""
-printf "%s " "Enter public domain if different from local e.g. for use behind proxy (can be left empty and/or changed later in config.py):"
+printf "%s " "Enter public domain if different from local e.g. for use behind proxy (can be left empty and/or changed later in config.ini):"
 read PUBLICSERVERNAME
-sed -i "s/^PUBLICSERVERNAME=.*/PUBLICSERVERNAME=\"$PUBLICSERVERNAME\"/" $CONFIGDIR/config.py
+sed -i "s/^PUBLICSERVERNAME=.*/PUBLICSERVERNAME = \"$PUBLICSERVERNAME\"/" $$CONFIGDIR/config.ini
 echo "Done."
 
 echo ""
@@ -89,7 +88,8 @@ echo "Done."
 
 echo ""
 echo "Installation complete."
+echo "Check /etc/earlybird/config.ini and /etc/earlybird/client.ini for new changes, file hasn't been overwritten."
 echo "For later upgrading, simply pull the repo and rerun install.sh."
-echo "Configure your hosts in" $CONFIGDIR/earlybird/clients.ini
+echo "Configure your hosts in" $CONFIGDIR/clients.ini
 
 
