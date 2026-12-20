@@ -78,7 +78,7 @@ echo "Done."
 echo ""
 printf "%s " "Enter IP Address to bind webclient on (can be changed later in /etc/earlybird/config.py):"
 read IP
-sed -i 's+SERVERIP.*+SERVERIP="$IP+g"' $CONFIGDIR/config.py
+sed -i "s/^SERVERIP=.*/SERVERIP=\"$IP\"/" $CONFIGDIR/config.py
 echo "Done."
 
 echo ""
@@ -89,7 +89,7 @@ echo "Done."
 
 echo ""
 echo "Removing installation script..."
-rm -v "$0"
+rm -- "$0"
 echo "Done."
 
 echo ""
