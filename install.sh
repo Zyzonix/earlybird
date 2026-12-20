@@ -78,7 +78,7 @@ echo "Done."
 echo ""
 printf "%s " "Enter IP Address to bind webclient on (can be changed later in /etc/earlybird/config.py):"
 read IP
-sed -i "s+SERVERIP.*+SERVERIP=$IP+g" $CONFIGDIR/earlybird/config.py
+sed -i 's+SERVERIP.*+SERVERIP="$IP+g"' $CONFIGDIR/earlybird/config.py
 echo "Done."
 
 echo ""
@@ -94,7 +94,7 @@ echo "Done."
 
 echo ""
 echo "Installation complete."
-echo "For later upgrading, simply pull the repo and rerun install.sh"
+echo "For later upgrading, simply pull the repo and rerun install.sh."
 echo "Configure your hosts in" $CONFIGDIR/earlybird/clients.ini
 
 
