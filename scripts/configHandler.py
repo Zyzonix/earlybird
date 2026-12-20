@@ -17,6 +17,7 @@ from scripts.logHandler import logging
 
 CLIENTSPATH = "/etc/earlybird/clients.ini"
 CONFIGPATH = "/etc/earlybird/config.ini"
+BASEDIR = "/opt/earlybird/"
 
 class config():
     # variables to import
