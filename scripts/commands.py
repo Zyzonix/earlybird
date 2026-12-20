@@ -9,7 +9,6 @@
 # 
 # file          | scripts/commands.py
 # project       | earlybird
-# file version  | 1.0
 #
 import subprocess
 

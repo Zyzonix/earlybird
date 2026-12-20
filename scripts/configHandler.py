@@ -8,7 +8,6 @@
 # 
 # file          | scripts/configHandler.py
 # project       | earlybird
-# file version  | 1.0
 #
 from configparser import ConfigParser
 import traceback

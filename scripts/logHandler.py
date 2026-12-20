@@ -8,7 +8,6 @@
 # 
 # file          | scripts/logHandler.py
 # project       | earlybird
-# file version  | 1.0
 #
 from datetime import datetime
 

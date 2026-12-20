@@ -9,7 +9,6 @@
 # 
 # file          | scripts/mail.py
 # project       | earlybird
-# file version  | 1.0
 #
 import traceback
 from datetime import datetime

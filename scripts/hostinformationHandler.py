@@ -8,7 +8,6 @@
 # 
 # file          | scripts/hostinformationHandler.py
 # project       | earlybird
-# file version  | 1.0
 #
 import platform
 import subprocess

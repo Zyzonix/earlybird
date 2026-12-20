@@ -8,7 +8,6 @@
 # 
 # file          | scripts/pagebuilder.py
 # project       | earlybird
-# file version  | 1.0.0
 #
 import subprocess
 import time
