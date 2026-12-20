@@ -184,7 +184,7 @@ def getConfigFomFile():
         MAILUSER = serversImpHandler["MAIL"]["MAILUSER"]
         MAILPASSWORD = serversImpHandler["MAIL"]["MAILPASSWORD"]
         EMAILRECEIVER = serversImpHandler["MAIL"]["EMAILRECEIVER"]
-        EMAILSENDER = serversImpHandler["MAIL"]["EMAILSENDER"]
+        EMAILSENDER = "earlybird Server <" + serversImpHandler["MAIL"]["MAILUSER"] + ">"
 
     except:
         logging.writeError("Cannot load config file!")
