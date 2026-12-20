@@ -46,13 +46,13 @@ The install directory is:
 
 To install ```earlybird``` use the following commands:
 ```
-wget https://raw.githubusercontent.com/Zyzonix/earlybird/main/install.sh
+wget https://raw.githubusercontent.com/Zyzonix/earlybird/main/install-earlybird.sh
 ```
 And (as ```root```):
 ```
-bash install.sh
+bash install-earlybird.sh
 ```
-The install script will to the rest!
+The install script will do the rest!
 
 ## Configuration
 
@@ -62,7 +62,7 @@ The install script will to the rest!
 Both scripts will try to resolve the local hostname to provide URLs (Web/Email), be sure that your ```/etc/hosts``` is correct!
 
 ### clients.ini
-Define your hosts to wakeup within the file ```clients.ini``` along this scheme:
+Define your hosts to wakeup within the file ```clients.ini``` under ```/etc/earlybird``` along this scheme:
 It is strongly recommended to define always all parameters, do not remove them, otherwise there might be a key-error!
 
 **WoL-Server entries format:**
@@ -82,6 +82,7 @@ The parameters: ```type```, ```mac```, ```autowakeup``` and ```client_ip``` are 
 ```
 [HOSTNAME]
 type = ipmi
+description = PC-Description-here
 autowakeup = True
 ipmi_username = IPMIUSER
 ipmi_password = IPMIPASSWD
@@ -124,7 +125,7 @@ If you wish to disable mailing, just leave all values empty (replace with ```""`
 
 ## To-Do
 * Move all install instructions to an installation file
-* Provide current power status on startpage (required JS)
+* Provide current power status on startpage (requires JS)
 * Add comment section to each entry in client.ini that is later presented on the webclient for an easier identifying
 * Add option to set timestamp for autowakeup, should include also weekdays
 * Add option to wakeup all from web with email notification (simply restart wakeup.service)
