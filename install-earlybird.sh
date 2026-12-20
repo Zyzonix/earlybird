@@ -76,7 +76,7 @@ echo "Done."
 echo ""
 printf "%s " "Enter public domain if different from local e.g. for use behind proxy (can be left empty and/or changed later in config.ini):"
 read PUBLICSERVERNAME
-sed -i "s/^PUBLICSERVERNAME=.*/PUBLICSERVERNAME = \"$PUBLICSERVERNAME\"/" $$CONFIGDIR/config.ini
+sed -i "s/^PUBLICSERVERNAME=.*/PUBLICSERVERNAME = \"$PUBLICSERVERNAME\"/" $CONFIGDIR/config.ini
 echo "Done."
 
 echo ""
