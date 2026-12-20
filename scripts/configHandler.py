@@ -15,7 +15,7 @@ import traceback
 # import custom scripts
 from scripts.logHandler import logging
 
-CLIENTSPATH = "/etc/earlybird/client.ini"
+CLIENTSPATH = "/etc/earlybird/clients.ini"
 CONFIGPATH = "/etc/earlybird/config.ini"
 
 # variables to import
