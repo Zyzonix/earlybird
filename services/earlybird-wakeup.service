@@ -5,6 +5,7 @@ After=network.target
 [Service]
 Type=simple
 
+ExecStartPre=/bin/sleep 15
 ExecStart=/usr/bin/earlybird wakeup
 
 StandardOutput=file:/var/log/earlybird/wakeup.log

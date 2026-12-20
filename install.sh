@@ -13,6 +13,7 @@
 BASEDIR=/opt
 SYSTEMSERVICEPATH=/etc/systemd/system/
 LOGDIR=/var/log/earlybird
+CONFIGDIR=/etc/earlybird
 
 echo "Started earlybird-Installer | https://github.com/Zyzonix/earlybird"
 echo ""
@@ -26,7 +27,7 @@ fi
 
 echo ""
 echo "Installing required packages with APT..."
-/usr/bin/apt install wakeonlan ipmitool python3-pip git python3-fastapi -y
+/usr/bin/apt-get install wakeonlan ipmitool python3-pip git python3-fastapi -y
 echo "Done."
 
 echo ""
@@ -51,9 +52,19 @@ echo "Linking main executeable..."
 echo "Done."
 
 echo ""
+echo "Creating config directory in /etc"
+/usr/bin/mkdir -p $CONFIGDIR
+echo "Done."
+
+echo ""
+echo "Copying config template to /etc/earlybird if not exists"
+cp -vu $BASEDIR/earlybird/clients.ini $CONFIGDIR
+echo "Done."
+
+echo ""
 echo "Installing systemservices..."
-/usr/bin/mv $BASEDIR/earlybird/services/earlybird-webclient.service $SYSTEMSERVICEPATH
-/usr/bin/mv $BASEDIR/earlybird/services/earlybird-wakeup.service $SYSTEMSERVICEPATH
+/usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-webclient.service $SYSTEMSERVICEPATH
+/usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-wakeup.service $SYSTEMSERVICEPATH
 
 echo ""
 echo "Enabling services..."

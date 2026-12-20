@@ -63,8 +63,8 @@ class handleWakeup():
     def wakeupClient(clientName, clientData):
         
         # boolean, if true = retry wakeup (only for WoL required) if false = no retry required
-        returnValue = ""
-        reason = ""
+        reachedDevice = False
+        running = False
 
         if clientData["type"] == "wol":
             resultEncoded = commands.wakeOnLAN(clientData["mac"])
@@ -74,24 +74,32 @@ class handleWakeup():
             if "is not a hardware address" in resultErr:
                 logging.writeError("[WoL] Failed to wakeup " + clientName)
                 logging.writeError(resultErr)
-                returnValue = False
-                reason = "failed"
+                reachedDevice = False
+                running = False
             else:
                 logging.write("[WoL] " + result)
-                returnValue = True
-                reason = "success"
+                reachedDevice = True
+                running = True
 
         elif clientData["type"] == "ipmi":
             # check if device is already powered on --> check status
-            resultPowerOnEncoded = commands.ipmiPowerOn(clientData)
-            resultPowerOn = resultPowerOnEncoded.stdout.decode()[:-1]
-            resultPowerOnErr = resultPowerOnEncoded.stderr.decode()[:-1]
+            resultPowerStatusEncoded = commands.ipmiPowerStatus(clientData)
+            resultPowerStatus = resultPowerStatusEncoded.stdout.decode()[:-1]
+            resultPowerStatusErr = resultPowerStatusEncoded.stderr.decode()[:-1]
+
+            if "Chassis Power is on" in resultPowerStatus:
+                logging.write(clientName + " already powered on")
+                reachedDevice = True
+                running = True
 
             # if not already on, power it on an check status
-            if not "Chassis Power is on" in resultPowerOn and not "Unable to establish IPMI v2" in resultPowerOnErr:
+            elif not "Unable to establish IPMI v2" in resultPowerStatusErr:
 
+                # run power on command
                 resultPowerOnEncoded = commands.ipmiPowerOn(clientData)
-                time.sleep(2)
+
+                # sleep to give server time to start
+                time.sleep(5)
                 resultPowerStatusEncoded = commands.ipmiPowerStatus(clientData)
             
                 resultPowerOn = resultPowerOnEncoded.stdout.decode()[:-1]
@@ -100,9 +108,9 @@ class handleWakeup():
                 
                 if "Chassis Power Control: Up/On" in resultPowerOn and "" == resultPowerOnErr and "Chassis Power is on" in resultPowerStatus:
                     logging.write("[IPMI] Sent wake up command to IPMI console - Server wakeup successful!")
-                    reason = "success"
+                    reachedDevice = True
+                    running = True
 
-            
                 # if device is not powered on and ipmitool command fails
                 else:
                     if resultPowerOn: 
@@ -110,33 +118,28 @@ class handleWakeup():
                     if resultPowerOnErr: 
                         logging.writeError("[IPMI] Result power on: " + resultPowerOnErr)    
                     logging.writeError("[IPMI] IPMI boot command of " + clientName + " failed - check config.")
-                    reason = "failed"
+                    reachedDevice = True
+                    running = False
 
                     logging.writeError("ipmiPowerStatus Output:")
                     logging.writeError("- resultPowerOn: " + str(resultPowerOn))
                     logging.writeError("- resultPowerOnErr: " + str(resultPowerOnErr))
                     logging.writeError("- resultPowerStatus: " + str(resultPowerStatus))
-
-            # if devide already powered on                 
-            elif "Chassis Power is on" in resultPowerOn:
-                logging.write(clientName + " already powered on")
-                reason = "failed"
             
             # if ipmitool command fails
             else: 
                 if resultPowerOnErr: 
                     logging.writeError("[IPMI] Result power on: " + resultPowerOnErr)
-                    reason = "failed"
+                    
+                    # set returnValue to False because if already on or config wrong not retry required!
+                    # retry for IPMI not required!
+                    reachedDevice = False
+                    running = False
 
-            # set returnValue to False because if already on or config wrong not retry required!
-            # retry for IPMI not required!
-            returnValue = False
+        else:
+            logging.writeError("Device is not configured properly as IPMI/WoL - check 'type' setting on clients.ini")
 
-        else: 
-            returnValue = False
-            reason = "failed"
-
-        return returnValue, reason
+        return reachedDevice, running
 
     # returns true if is pingable
     def pingHost(client, ip):
@@ -237,18 +240,16 @@ class handleWakeup():
                         statusIPMIUnknownList.remove(client)
 
                     else:
-                        returnValue, reason = handleWakeup.wakeupClient(client, clients[client])
-                        if not returnValue:
+                        reachedDevice, running = handleWakeup.wakeupClient(client, clients[client])
                             
-                            if reason == "failed":
-                                failedIPMIList[client] = "Failed to connect via IPMI - check config!"
-                                statusIPMIUnknownList.remove(client)     
+                        if not running and not reachedDevice:
+                            failedIPMIList[client] = "Failed to connect via IPMI - check config!"
+                            statusIPMIUnknownList.remove(client)     
                             
-                            elif reason == "success":
-
-                                # add to list, to check if host ist pingable later
-                                successfulIPMIwakeupList.append(client)
-                                statusIPMIUnknownList.remove(client)
+                        if running:
+                            # add to list, to check if host ist pingable later
+                            successfulIPMIwakeupList.append(client)
+                            statusIPMIUnknownList.remove(client)
                 
             for client in successfulIPMIwakeupList:
 
