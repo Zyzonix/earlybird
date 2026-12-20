@@ -62,13 +62,6 @@ echo "Installing systemservices..."
 /usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-wakeup.service $SYSTEMSERVICEPATH
 
 echo ""
-echo "Enabling services..."
-/usr/bin/systemctl daemon-reload
-/usr/bin/systemctl enable earlybird-webclient.service
-/usr/bin/systemctl enable earlybird-wakeup.service
-echo "Done."
-
-echo ""
 echo "Copying config template to /etc/earlybird if not exists"
 cp -vn $BASEDIR/earlybird/clients.ini $CONFIGDIR
 cp -vn $BASEDIR/earlybird/config.py $CONFIGDIR
@@ -85,6 +78,13 @@ echo ""
 printf "%s " "Enter public domain if different from local e.g. for use behind proxy (can be left empty and/or changed later in config.py):"
 read PUBLICSERVERNAME
 sed -i "s/^PUBLICSERVERNAME=.*/PUBLICSERVERNAME=\"$PUBLICSERVERNAME\"/" $CONFIGDIR/config.py
+echo "Done."
+
+echo ""
+echo "Enabling services..."
+/usr/bin/systemctl daemon-reload
+/usr/bin/systemctl enable earlybird-webclient.service
+/usr/bin/systemctl enable earlybird-wakeup.service
 echo "Done."
 
 echo ""
