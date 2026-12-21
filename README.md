@@ -51,6 +51,8 @@ The install script will do the rest!
 
 The install directory is ```/opt/earlybird```, and the config directory is ```/etc/earlybird```.
 
+To upgrade simply pull the repo and rerun the installation script. Then check if config parameters have changed!
+
 ## Configuration
 
 
@@ -106,11 +108,10 @@ Key | Setting
 **Mail configuration:**
 Key | Setting
 ---|---
-```AUTH``` | (```True```/```False```) En- or disable authentication
+```MAILAUTH``` | (```True```/```False```) En- or disable authentication
 ```EMAILRECEIVER``` | If not empty: Email address where a confirmation mail will be send to
-```EMAILSENDER``` | Address that should be displayed as sender, scheme can be ```Name <email@domain.com>```
 ```MAILSERVER``` | Hostname of your mail server
-```MAILSERVERPORT``` | Port of your mail server (```25```/```465```/```587```)
+```MAILSERVERPORT``` | Port of your mail server (```25```/```587```)
 ```MAILUSER``` | Username for user that should send the email
 ```MAILPASSWORD``` | Password for the configured user
 
