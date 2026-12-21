@@ -108,6 +108,7 @@ Key | Setting
 **Mail configuration:**
 Key | Setting
 ---|---
+```MAILENABLED``` | (```True```/```False```) En- or disables mail completely
 ```MAILAUTH``` | (```True```/```False```) En- or disable authentication
 ```EMAILRECEIVER``` | If not empty: Email address where a confirmation mail will be send to
 ```MAILSERVER``` | Hostname of your mail server
