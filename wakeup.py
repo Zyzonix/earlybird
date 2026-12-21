@@ -127,7 +127,7 @@ class handleWakeup():
             
             # if ipmitool command fails
             else: 
-                if resultPowerOnErr: 
+                if resultPowerStatusErr: 
                     logging.writeError("[IPMI] Result power on: " + resultPowerOnErr)
                     
                     # set returnValue to False because if already on or config wrong not retry required!
