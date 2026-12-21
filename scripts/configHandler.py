@@ -166,7 +166,7 @@ def getClientsFomConfig(lookupClient):
             logging.writeExecError(traceback.format_exc())
             return False
         
-        logging.write("Got hosts: " + str(clients))
+        logging.write("Got hosts: " + ", ".join(clients))
         if not clients: logging.writeError("No hosts configured - config file empty")
         return clients
 
