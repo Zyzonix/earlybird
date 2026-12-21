@@ -215,9 +215,9 @@ class handleWakeup():
                     
                     else:
                         logging.write("[WoL] Cannot ping " + client + " (" + str(clients[client]["client_ip"]) + ")")
-                        returnValue, reason = handleWakeup.wakeupClient(client, clients[client])
-                        if not returnValue:
-                            if reason == "failed":
+                        reachedDevice, running = handleWakeup.wakeupClient(client, clients[client])
+                        if not reachedDevice:
+                            if not running:
                                 failedWoLList[client] = "Wakeup failed"
                                 statusWoLUnknownList.remove(client)
 
@@ -250,7 +250,7 @@ class handleWakeup():
                             successfulIPMIwakeupList.append(client)
                             statusIPMIUnknownList.remove(client)
                 
-            for client in successfulIPMIwakeupList:
+            for client in list(successfulIPMIwakeupList):
 
                 # try pinging clients waked up with IPMI
                 if clients[client]["client_ip"]: 
@@ -263,10 +263,12 @@ class handleWakeup():
 
             # break if last run
             if RETRIESLEFT == 1: 
-                for client in statusWoLUnknownList:
+                for client in list(statusWoLUnknownList):
                     failedWoLList[client] = "Failed to wakeup after " + str(configHandler.config.RETRYCOUNT) + " retries"
                     statusWoLUnknownList.remove(client)
                     logging.writeError("[WoL] Failed to wakeup " + client + " after " + str(configHandler.config.RETRYCOUNT) + " intervals.")
+                for client in statusIPMIUnknownList:
+                    failedIPMIList[client] = "Power-on failed after " + str(configHandler.config.RETRYCOUNT) + " tries"
                 if not (statusWoLUnknownList and statusIPMIUnknownList or awakeWoLList or awakeIPMIList or failedWoLList or failedIPMIList):
                     logging.writeError("Not all lists are empty:")
                     logging.writeError("statusWoLUnknownList: " + str(statusWoLUnknownList))
