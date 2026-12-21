@@ -127,7 +127,7 @@ def getClientsFomConfig(lookupClient):
 
     clients = {}
     # create config importer
-    serversImpHandler = ConfigParser(comment_prefixes='/', allow_no_value=True)
+    serversImpHandler = ConfigParser(comment_prefixes='/', allow_no_value=True, interpolation=None)
 
     if not lookupClient == False:
         try:
@@ -176,7 +176,7 @@ def getConfigFomFile():
 
     clients = {}
     # create config importer
-    serversImpHandler = ConfigParser(comment_prefixes='/', allow_no_value=True)
+    serversImpHandler = ConfigParser(comment_prefixes='/', allow_no_value=True, interpolation=None)
 
     try:
         serversImpHandler.read(CONFIGPATH)
