@@ -132,7 +132,7 @@ class handleWakeup():
                     
                     # set returnValue to False because if already on or config wrong not retry required!
                     # retry for IPMI not required!
-                    reachedDevice = False
+                    reachedDevice = True
                     running = False
 
         else:
