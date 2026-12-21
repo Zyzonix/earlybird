@@ -10,12 +10,12 @@ The main purpose of this programm is to wakeup servers after a powerloss.
 
 ## About
 
-Therefore this programm contains two ways to wakeup servers automatically: either via WoL (Wake-on-LAN) or IPMI (Intelligent Platform Management Interface). 
+Therefore this programm contains two ways to wakeup servers/clients automatically: either via WoL (Wake-on-LAN) or IPMI (Intelligent Platform Management Interface). 
 In case a server was shut down, but no one wants to go to this server physically to power it on again, this programm provides also a simple webinterface that can wakeup hosts. (IP-Addresses and Hostnames are blurred)
 
 ![webclient-example](images/webclient-example.png)
 
-This software is designed to be run on a Raspberry Pi. After a powerloss our UPS shut downs all our virtual hosts. Unfortunately it doesn't provide a feature to wake up devices when power is back. Our Raspberry Pi is not connected to the UPS so it shuts down on powerloss and reboots if power is back. When powered back on this programm then tries to wake up our virtual hosts via Wake-on-LAN or IPMI. After a predefined interval it sends also an email with wakeup-results to a configured mail address.
+This software is designed to be run on a Raspberry Pi. E.g. after a powerloss a UPS shuts down all virtual hosts/servers. Unfortunately it doesn't provide a feature to wake up devices when power is back. A Raspberry Pi is not connected to the UPS so it shuts down on powerloss and reboots if power is back. When powered back on this programm then tries to wake up all virtual hosts/servers via Wake-on-LAN or IPMI. After a predefined interval it sends also an email with wakeup-results to a configured mail address.
 
 
 **Remind to configure WoL properly on all machines that should be waked up via Wake-on-LAN! (Wake-on-LAN: g)**
@@ -39,11 +39,6 @@ earlybird wakeup list
 ```
 
 ## Installation
-The install directory is:
-```
-/opt/earlybird
-```
-
 To install ```earlybird``` use the following commands:
 ```
 wget https://raw.githubusercontent.com/Zyzonix/earlybird/main/install-earlybird.sh
@@ -53,6 +48,8 @@ And (as ```root```):
 bash install-earlybird.sh
 ```
 The install script will do the rest!
+
+The install directory is ```/opt/earlybird```, and the config directory is ```/etc/earlybird```.
 
 ## Configuration
 
@@ -94,7 +91,7 @@ The parameters: ```type```, ```autowakeup```, ```ipmi_username```, ```ipmi_passw
 ```HOSTNAME``` must be uppercase!
 Leave ```cipher``` to the default value ```3```, only change this, if required!
 
-### config.py
+### config.ini
 
 The following values are hardcoded at the beginning of the main configuration file:
 **General configuration:**
@@ -117,13 +114,13 @@ Key | Setting
 ```MAILUSER``` | Username for user that should send the email
 ```MAILPASSWORD``` | Password for the configured user
 
-If you do not want to use authentication only ```MAILSERVER```, ```MAILSERVERPORT```, ```EMAILSENDER``` and ```EMAILRECEIVER``` are required. 
-If you wish to disable mailing, just leave all values empty (replace with ```""```).
+If you do not want to use authentication only ```MAILSERVER```, ```MAILSERVERPORT``` and ```EMAILRECEIVER``` are required. 
+If you wish to disable mailing, just leave all values empty.
 
 **A wrong/malformed config file can end up in errors!**
 
 
-## To-Do
+## To-Do / Future features
 * Move all install instructions to an installation file
 * Provide current power status on startpage (requires JS)
 * Add comment section to each entry in client.ini that is later presented on the webclient for an easier identifying
