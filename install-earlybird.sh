@@ -33,7 +33,7 @@ echo "Done."
 echo ""
 echo "Creating directories..."
 /usr/bin/mkdir -p $LOGDIR
-/usr/bin/mkdir -p $BASEDIR/earlybird
+/usr/bin/mkdir -p $CONFIGDIR
 cd $BASEDIR
 echo "Done."
 
@@ -52,11 +52,6 @@ echo "Linking main executeable..."
 echo "Done."
 
 echo ""
-echo "Creating config directory in /etc"
-/usr/bin/mkdir -p $CONFIGDIR
-echo "Done."
-
-echo ""
 echo "Installing systemservices..."
 /usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-webclient.service $SYSTEMSERVICEPATH
 /usr/bin/cp -vf $BASEDIR/earlybird/services/earlybird-wakeup.service $SYSTEMSERVICEPATH
@@ -67,24 +62,41 @@ cp -vn $BASEDIR/earlybird/clients.ini $CONFIGDIR
 cp -vn $BASEDIR/earlybird/config.ini $CONFIGDIR
 echo "Done."
 
-echo ""
-printf "%s " "Enter IP Address to bind webclient on (can be changed later in /etc/earlybird/config.ini):"
-read -r IP
-sed -i "s|^SERVERIP[[:space:]]*=.*|SERVERIP = $IP|" "$CONFIGDIR/config.ini"
-echo "Done."
+read -p "Configure now? [Y/n] : " CONFIRM
+if [ "$CONFIRM" != "n" ] 
+then 
+    echo ""
+    printf "%s " "Enter IP Address to bind webclient on (can be changed later in /etc/earlybird/config.ini):"
+    read -r IP
+    sed -i "s|^SERVERIP[[:space:]]*=.*|SERVERIP = $IP|" "$CONFIGDIR/config.ini"
+    echo "Done."
+
+    echo ""
+    printf "%s " "Enter public domain if different from local e.g. for use behind proxy (can be left empty and/or changed later in config.ini):"
+    read -r PUBLICSERVERNAME
+    sed -i "s|^PUBLICSERVERNAME[[:space:]]*=.*|PUBLICSERVERNAME = $PUBLICSERVERNAME|" "$CONFIGDIR/config.ini"
+    echo "Done."
+fi
 
 echo ""
-printf "%s " "Enter public domain if different from local e.g. for use behind proxy (can be left empty and/or changed later in config.ini):"
-read -r PUBLICSERVERNAME
-sed -i "s|^PUBLICSERVERNAME[[:space:]]*=.*|PUBLICSERVERNAME = $PUBLICSERVERNAME|" "$CONFIGDIR/config.ini"
-echo "Done."
-
-echo ""
-echo "Enabling services..."
 /usr/bin/systemctl daemon-reload
-/usr/bin/systemctl enable earlybird-webclient.service
-/usr/bin/systemctl enable earlybird-wakeup.service
-echo "Done."
+
+read -p "Should the webclient be enabled? [Y/n] : " CONFIRM
+if [ "$CONFIRM" != "n" ] 
+then 
+    /usr/bin/systemctl enable earlybird-webclient.service
+    read -p "Restart now? [Y/n] : " CONFIRM
+    if [ "$CONFIRM" != "n" ] 
+    then 
+        /usr/bin/systemctl restart earlybird-webclient.service
+    fi
+fi
+
+read -p "Should the wakeup service be enabled? [Y/n] : " CONFIRM
+if [ "$CONFIRM" != "n" ] 
+then 
+    /usr/bin/systemctl enable earlybird-wakeup.service
+fi
 
 echo ""
 echo "Installation complete."
