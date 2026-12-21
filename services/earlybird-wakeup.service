@@ -8,8 +8,8 @@ Type=simple
 ExecStartPre=/bin/sleep 60
 ExecStart=/usr/bin/earlybird wakeup
 
-StandardOutput=file:/var/log/earlybird/wakeup.log
-StandardError=file:/var/log/earlybird/wakeup.log
+StandardOutput=append:/var/log/earlybird/wakeup.log
+StandardError=append:/var/log/earlybird/wakeup.log
 
 WorkingDirectory=/opt/earlybird
  
