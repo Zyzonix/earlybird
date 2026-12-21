@@ -23,6 +23,7 @@ import subprocess
 from scripts import hostinformationHandler, configHandler, pagebuilder
 from scripts.logHandler import logging
 
+configHandler.getConfigFomFile()
 hostinformationHandler.publicHostname = configHandler.config.PUBLICSERVERNAME
 
 app=FastAPI()
@@ -57,8 +58,6 @@ class checkPackages():
 
 # web register points
 class server():
-    configHandler.getConfigFomFile()
-
 
     # general WOL info
     @app.get("/", response_class=HTMLResponse)
