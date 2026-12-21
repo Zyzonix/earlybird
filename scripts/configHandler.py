@@ -37,6 +37,12 @@ class config():
     EMAILRECEIVER = ""
     EMAILSENDER = ""
 
+# read a True/False setting, empty or missing counts as False
+# (bool("False") would be True, because any non-empty string is True)
+def readBool(handler, section, key):
+    value = handler[section].get(key, "")
+    return str(value).strip().lower() in ("true", "yes", "on", "1")
+
 
 def clientImportData(serversImpHandler, client):
     clientData = {}
@@ -178,11 +184,11 @@ def getConfigFomFile():
         config.VERSION = serversImpHandler["EARLYBIRD"]["VERSION"]
         config.SERVERIP = serversImpHandler["EARLYBIRD"]["SERVERIP"]
         config.PUBLICSERVERNAME = serversImpHandler["EARLYBIRD"]["PUBLICSERVERNAME"]
-        config.REQUIREDAPTPACKAGES = [serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"]]
+        config.REQUIREDAPTPACKAGES = [package.strip() for package in serversImpHandler["EARLYBIRD"]["REQUIREDAPTPACKAGES"].split(",") if package.strip()]        
         config.WAKEUPINTERVAL = int(serversImpHandler["EARLYBIRD"]["WAKEUPINTERVAL"])
         config.RETRYCOUNT = int(serversImpHandler["EARLYBIRD"]["RETRYCOUNT"])
-        config.MAILENABLED = bool(serversImpHandler["MAIL"]["MAILENABLED"])
-        config.MAILAUTH = bool(serversImpHandler["MAIL"]["MAILAUTH"])
+        config.MAILENABLED = readBool(serversImpHandler, "MAIL", "MAILENABLED")
+        config.MAILAUTH = readBool(serversImpHandler, "MAIL", "MAILAUTH")
         config.MAILSERVER = serversImpHandler["MAIL"]["MAILSERVER"]
         config.MAILSERVERPORT = serversImpHandler["MAIL"]["MAILSERVERPORT"]
         config.MAILUSER = serversImpHandler["MAIL"]["MAILUSER"]
