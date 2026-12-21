@@ -9,9 +9,8 @@
 # file          | scripts/pagebuilder.py
 # project       | earlybird
 #
-import subprocess
 import time
-import traceback
+import html
 
 # import custom scripts
 from scripts import hostinformationHandler, configHandler, commands
@@ -127,6 +126,9 @@ def startpage(request):
 
 # wol subpage
 def wol(clientName, request):
+    # retrieve name from html to prevent code injection
+    safeName = html.escape(clientName)
+
     hostname = hostinformationHandler.getFullHostname()
 
     logging.write("Got request from: " + str(request.client.host) + " of " + hostname + "/")
@@ -145,7 +147,7 @@ def wol(clientName, request):
     </style></head><body>'''
 
     # get specific client information
-    clientData = configHandler.getClientsFomConfig(clientName) 
+    clientData = configHandler.getClientsFomConfig(safeName) 
     
     if clientData:
         try:
@@ -154,24 +156,26 @@ def wol(clientName, request):
             result = resultEncoded.stdout.decode()[:-1]
             resultErr = resultEncoded.stderr.decode()[:-1]
             if "is not a hardware address" in resultErr:
-                logging.writeError("Failed to wakeup " + clientName)
+                logging.writeError("Failed to wakeup " + safeName)
                 logging.writeError(resultErr)
                 raise
             else:
                 logging.write(result)
-                resp += "<p>Tried waking up " + clientName + " [" + mac + "]</p>"            
+                resp += "<p>Tried waking up " + safeName + " [" + mac + "]</p>"            
                 resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p>"
         except:
-            resp += "<p>Failed to wake up " + clientName + "</p>"
+            resp += "<p>Failed to wake up " + safeName + "</p>"
             resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p>"
     else:
-        resp += "<p>Was not able to read config file under " + configHandler.CLIENTSPATH + " - Client not found: " + clientName + "</p>"
+        resp += "<p>Was not able to read config file under " + configHandler.CLIENTSPATH + " - Client not found: " + safeName + "</p>"
         resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p></body></html>"
 
     return resp
 
 # ipmi subpage
 def ipmi(clientName, request):
+    # retrieve name from html to prevent code injection
+    safeName = html.escape(clientName)
     hostname = hostinformationHandler.getFullHostname()
 
     logging.write("Got request from: " + str(request.client.host) + " of " + hostname + "/")
@@ -190,7 +194,7 @@ def ipmi(clientName, request):
     </style></head><body>'''
 
     # get specific client information
-    clientData = configHandler.getClientsFomConfig(clientName)
+    clientData = configHandler.getClientsFomConfig(safeName)
 
     if clientData:
         if clientData["type"] == "ipmi":
@@ -212,20 +216,20 @@ def ipmi(clientName, request):
                     resultPowerStatus = resultPowerStatusEncoded.stdout.decode()[:-1]
                     
                     if "Chassis Power Control: Up/On" in resultPowerOn and "" == resultPowerOnErr and "Chassis Power is on" in resultPowerStatus:
-                        resp += "<h3>Successful!</h3><p>IPMI-Status of " + clientName + " is: " + resultPowerStatus + "</p>"            
+                        resp += "<h3>Successful!</h3><p>IPMI-Status of " + safeName + " is: " + resultPowerStatus + "</p>"            
                         logging.write("Sent wake up command to IPMI console")
                         logging.write("Server wakeup successful!")
                 
                     # if device is not powered on and ipmitool command fails
                     else:
-                        resp += "<h3>Failed!</h3><p>Failed to initialize boot of " + clientName + " (IPMI-IP: " + clientData["ipmi_ip"] + ") " + " by IPMI - <b>check config!</b></p>" 
+                        resp += "<h3>Failed!</h3><p>Failed to initialize boot of " + safeName + " (IPMI-IP: " + clientData["ipmi_ip"] + ") " + " by IPMI - <b>check config!</b></p>" 
                         if resultPowerOn: 
                             resp += "<p>Command output: <i>" + resultPowerOn + "</i></p>"
                             logging.writeError("Result power on: " + resultPowerOn)    
                         if resultPowerOnErr: 
                             resp += "<p>Command output: <i>" + resultPowerOnErr + "</i></p>"
                             logging.writeError("Result power on: " + resultPowerOnErr)    
-                        logging.writeError("IPMI boot command of " + clientName + " failed - check config.")
+                        logging.writeError("IPMI boot command of " + safeName + " failed - check config.")
 
                     logging.writeError("ipmiPowerStatus Output:")
                     logging.writeError("- resultPowerOn: " + str(resultPowerOn))
@@ -234,12 +238,12 @@ def ipmi(clientName, request):
 
                 # if devide already powered on                 
                 elif "Chassis Power is on" in resultPowerStatus:
-                    resp += "<h3>Successful!</h3><p>Device already running: IPMI-Status of " + clientName + " is: " + resultPowerStatus + "</p>"
-                    logging.write(clientName + " already powered on")
+                    resp += "<h3>Successful!</h3><p>Device already running: IPMI-Status of " + safeName + " is: " + resultPowerStatus + "</p>"
+                    logging.write(safeName + " already powered on")
                 
                 # if ipmitool command fails
                 else: 
-                    resp += "<h3>Failed!</h3><p>Failed to initialize boot of " + clientName + " (IPMI-IP: " + clientData["ipmi_ip"] + ") " + " by IPMI - <b>check config!</b></p>" 
+                    resp += "<h3>Failed!</h3><p>Failed to initialize boot of " + safeName + " (IPMI-IP: " + clientData["ipmi_ip"] + ") " + " by IPMI - <b>check config!</b></p>" 
                     if resultPowerStatusErr: 
                         resp += "<p>Command output: <i>" + resultPowerStatusErr + "</i></p>"
                         logging.writeError("Result power on: " + resultPowerStatusErr)
@@ -248,7 +252,7 @@ def ipmi(clientName, request):
             
             # if fails to execute any ipmitool command
             except:
-                resp += "<p>Failed to wake up " + clientName + "</p>"
+                resp += "<p>Failed to wake up " + safeName + "</p>"
                 resp += "<p>Return to: <a href='http://" + hostname + "/'>" + hostname + "</a></p>"
         
         # if client not configured for ipmi
