@@ -75,7 +75,7 @@ class mailHandler():
             mailText += "\nFailed to wake up the follwing hosts via IPMI:\n"
             for client in failedIPMIList.keys():
                 if allClientData[client]["client_ip"]: 
-                    mailText += "[IPMI] " + client + " (" + str(allClientData[client]["client_ip"]) + "), IPMI-IP: " + allClientData[client]["ipmi_ip"] + " - " + awakeIPMIList[client] + "\n"
+                    mailText += "[IPMI] " + client + " (" + str(allClientData[client]["client_ip"]) + "), IPMI-IP: " + allClientData[client]["ipmi_ip"] + " - " + failedIPMIList[client] + "\n"
                 else: 
                     mailText += "[IPMI] " + client + ", IPMI-IP: " + allClientData[client]["ipmi_ip"] + " - " + failedIPMIList[client] + "\n"
             mailText += "\n"
